@@ -13,6 +13,8 @@
 	const PRICE = new RegExp(PRICE_SRC, "u");
 	const PRICE_G = new RegExp(PRICE_SRC, "gu");
 	const DIGIT = /\d/;
+	// A piece of a split price: digits and separators only (e.g. "12", ",99", "1.299").
+	const FRAGMENT = /^[\s\d.,'’\-–]+$/;
 	const FILLER = /[\s\-–—:;\/|()*+~.,!]/g;
 
 	// Elements whose name says "price" (even without a currency symbol).
@@ -189,7 +191,8 @@
 		}
 
 		// Price split across elements (e.g. <span>€</span><span>12</span><span>,99</span>).
-		if (data.trim().length > 20) return;
+		// Only numeric pieces start the search, so e.g. a "-25%" badge never hides its row.
+		if (data.trim().length > 20 || !FRAGMENT.test(data)) return;
 		let el = p;
 		for (let i = 0; i < 4 && el && el !== document.body; i++, el = el.parentElement) {
 			const txt = norm(el.textContent);
