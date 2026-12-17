@@ -41,7 +41,3 @@
 - Doesn't hide prices inside images, dropdowns or shadow DOM.
 - Copied text (Ctrl+C) still contains the prices.
 - While it's on, Firefox history may save the masked tab title.
-
-## 📄 License
-
-[GPL-3.0](LICENSE)
