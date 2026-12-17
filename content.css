@@ -1,0 +1,32 @@
+/* Rules apply only while <html data-np-hide> is set, so toggling is instant. */
+html[data-np-hide] [data-np-price],
+html[data-np-hide] [data-np-price] *,
+html[data-np-hide] [data-np-price]::before,
+html[data-np-hide] [data-np-price]::after,
+html[data-np-hide] [data-np-price] *::before,
+html[data-np-hide] [data-np-price] *::after {
+	color: transparent !important;
+	-webkit-text-fill-color: transparent !important;
+	text-shadow: none !important;
+}
+
+/* Prices stay hidden when selected (Ctrl+A, dragging). */
+html[data-np-hide] [data-np-price]::selection,
+html[data-np-hide] [data-np-price] *::selection {
+	color: transparent !important;
+	-webkit-text-fill-color: transparent !important;
+	text-shadow: none !important;
+	background-color: rgba(128, 128, 128, 0.6) !important;
+}
+
+html[data-np-hide] [data-np-price] img,
+html[data-np-hide] [data-np-price] svg {
+	opacity: 0 !important;
+}
+
+/* Grey bar over the hidden text (CSS Highlight API, no DOM changes). */
+::highlight(np-price) {
+	color: transparent;
+	text-shadow: none;
+	background-color: rgba(128, 128, 128, 0.35);
+}
